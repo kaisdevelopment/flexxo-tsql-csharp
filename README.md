@@ -1,33 +1,78 @@
-# Trilha Prática Corporativa: SQL Server (T-SQL) & C# / .NET
+# Trilha Prática Corporativa — Microsoft SQL Server (T-SQL) & C# / .NET (88h)
 
-Repositório oficial de apoio, scripts, exercícios e projetos do treinamento presencial intensivo (**88 horas**) cobrindo a trilha moderna Microsoft: extração e análise com T-SQL, engenharia de banco de dados e desenvolvimento backend com C#/.NET multiplataforma.
+Repositório oficial de acompanhamento, laboratórios práticos e material de consulta da formação individual (1-on-1) conduzida via **Flexxo**, integrando as ementas oficiais Microsoft **MOC SQ 20761**, **MOC SQ 20762** e **MOC VS 20483** com aplicação orientada a cenários industriais de integração ERP ↔ Chão de Fábrica (dados 100% sintéticos).
 
-## 📌 Estrutura e Controle de Carga Horária
-- **Carga Horária Total:** 88 horas (22 encontros presenciais de 4 horas aos sábados)
-- **Stack Moderna:** SQL Server 2022 (Docker Linux) / Azure SQL Free Tier, VS Code (`mssql` + `C# Dev Kit`) e `.NET LTS` via `dotnet CLI`.
-- **Metodologia:** 100% hands-on com um cenário corporativo único evoluindo do SQL básico até uma Web API em C# com testes automatizados.
+![Progresso Geral](https://img.shields.io/badge/Progresso_Geral-14h_%2F_88h_(15.9%25)-0A66C2?style=for-the-badge)
+![Módulo Atual](https://img.shields.io/badge/Módulo_1_(SQ_20761)-50%25_Concluído-2E7D32?style=for-the-badge)
+![Stack](https://img.shields.io/badge/Stack-SQL_Server_2022_%7C_SSMS_%7C_C%23_.NET-4B5563?style=for-the-badge)
 
-### ⏱️ Progresso Geral (0h / 88h)
-| Módulo | Carga | Encontros | Status |
-| :--- | :---: | :---: | :---: |
-| **1. SQ 20761** — Querying Data with Transact-SQL | 28h | 7 sábados (Aulas 01–07) | ⏳ A iniciar |
-| **2. SQ 20762** — Developing SQL Databases | 20h | 5 sábados (Aulas 08–12) | ⏳ A iniciar |
-| **3. VS 20483** — Programming in C# (.NET) | 40h | 10 sábados (Aulas 13–22) | ⏳ A iniciar |
-| **Total Realizado** | **0h / 88h** | **0 / 22 sábados** | 🚀 Preparação |
+---
 
-## 🛠️ Setup Rápido do Ambiente (Presencial)
+## 1. Mapa Geral da Formação (88 horas)
 
-### Opção A — Docker Local (Recomendado no Laboratório)
-```bash
-docker compose up -d
+| Módulo | Carga | Realizado | Saldo | Tópicos já cobertos (incluindo antecipações práticas) | Próximos tópicos na trilha |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **1. SQ 20761** *(Querying Data with T-SQL)* | 28h | **14h** *(Aulas 01–04)* | 14h *(11h pós-16/12)* | Lógica de conjuntos, ordem lógica do `SELECT`, `NULL` (`ISNULL`/`COALESCE`), `CASE`, `TRY_CONVERT`, `JOIN`s, `NOT EXISTS` vs `NOT IN`, `TOP`, CTEs, Views (base), catálogo `sys.*`, `TRY/CATCH` e DML básico | **Cursores vs Set-Based (Aula 05)**, `EXCEPT`/`UNION`/`INTERSECT`, `CROSS/OUTER APPLY`, `PIVOT`, `GROUPING SETS`/`ROLLUP`/`CUBE`, **Window Functions** (`OVER`, `ROW_NUMBER`, `LAG`/`LEAD`), TVFs inline e `MERGE` |
+| **2. SQ 20762** *(Developing SQL Databases)* | 20h | **0h formais** *(temas já vividos na prática)* | 20h | *(Antecipados em laboratório)* `BEGIN TRAN`/`ROLLBACK`, `XACT_ABORT`, `sp_getapplock`, `Change Tracking`, `READ UNCOMMITTED`/Dirty Reads, Execution Plans (`Table Scan`, `CONVERT_IMPLICIT`), `STATISTICS IO/TIME` e DDL Trigger | Modelagem física e `Temporal Tables`, integridade declarativa (`PK`/`FK`/`CHECK`), arquitetura de Índices (`Clustered`, `Non-Clustered`, `INCLUDE`, `Columnstore`), **Indexed Views**, UDFs, Triggers DML, laboratório de Locks & Deadlocks (2 sessões) e JSON nativo |
+| **3. VS 20483** *(Programming in C# / .NET)* | 40h | **0h** | 40h | Alinhamento de stack (Visual Studio 2022) + alerta preventivo sobre `SqlDbType.VarChar` vs Unicode padrão | C# moderno, POO, SOLID/DI, LINQ, `async`/`await`, ADO.NET & Dapper consumindo Stored Procedures, Entity Framework Core, Web API REST e testes unitários com xUnit |
+
+---
+
+## 2. Linha do Tempo de Evolução das Aulas
+
+| Aula | Data | CH | Acumulado | Formato | Entregas e Marcos Técnicos Validados | Pasta |
+| :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **01** | 21/11/2026 | 4h | 4h | Presencial | Diagnóstico do ecossistema, Lógica de Conjuntos, Ordem Lógica do `SELECT`, predicados `WHERE`/`TOP`/`OFFSET-FETCH` e visão geral de transações. | [aula-01](./01-sq20761-querying/aula-01-fundamentos-e-diagnostico/) |
+| **02** | 28/11/2026 | 4h | 8h | Presencial | Lógica trivalente (`NULL`, `ISNULL` vs `COALESCE`), `CASE`, `TRY_CONVERT`, `JOIN`s, `EXISTS` e **Kit Sandbox Anti-Lock** (`BEGIN TRAN ... ROLLBACK`). | [aula-02](./01-sq20761-querying/aula-02-nulos-joins-e-sandbox/) |
+| **03** | 05/12/2026 | 4h | 12h | Presencial | Provisionamento do laboratório em nuvem (`FabricaLab`), `Change Tracking` incremental, unificação de staging e padrão **Bloco 2 pós-`COMMIT`** com rastreabilidade em tabela de log *(aplicado com sucesso pelo aluno em ambiente produtivo na semana seguinte)*. | [aula-03](./01-sq20761-querying/aula-03-integracao-transacional/) |
+| **04** | 12/12/2026 | 2h | 14h | Remoto *(ajuste fim de ano)* | Refatoração `NOT IN` → `NOT EXISTS`, eliminação de gargalo `TOP 1` com reescrita *set-based*, idempotência, injeção de falha controlada (`THROW` + log), leitura de **Execution Plans** (`Table Scan`, `CONVERT_IMPLICIT`, `STATISTICS IO/TIME`, `READ UNCOMMITTED`), **Script Raio-X de Catálogo** e Views. | [aula-04](./01-sq20761-querying/aula-04-qualidade-planos-e-auditoria/) |
+| **05** | 16/12/2026 | 3h | **17h** | Remoto *(reposição)* | *(Planejada)* **Cursores vs Set-Based** (anatomia, benchmark cronometrado e refatoração real), **Indexed Views** (`WITH SCHEMABINDING` + `NOEXPAND`) e validação de paridade bidirecional com **`EXCEPT`**. | [aula-05](./01-sq20761-querying/aula-05-cursores-views-e-except/) |
+| **—** | 21/12–02/01 | — | 17h | Recesso | Recesso de fim de ano da escola. | — |
+| **06+** | Jan/2027 | 4h/aula | 17h → 88h | Presencial *(sábados)* | Fechamento do Módulo 1 (11h restantes: `APPLY`, `PIVOT`, `Window Functions`, `MERGE`) → Módulo 2 (20h) → Módulo 3 C#/.NET (40h). | [mod-2](./02-sq20762-developing/) · [mod-3](./03-vs20483-csharp/) |
+
+---
+
+## 3. Evolução da Arquitetura do Laboratório (`FabricaLab`)
+
+O plano inicial previa container local/Codespaces; a arquitetura foi escalada para um **ambiente isolado em nuvem**, espelhando o ferramental real do aluno sem risco à operação produtiva:
+
+```mermaid
+flowchart LR
+    Aluno["Estação do Aluno<br/>SSMS + Visual Studio 2022"] -->|TDS / TCP 1433<br/>TLS + Login Dedicado| Cloud["Laboratório em Nuvem<br/>SQL Server 2022 Developer (Linux/Docker)"]
+    Prof["Estação do Instrutor<br/>VS Code (mssql)"] -->|Monitoramento &<br/>Testes de Concorrência| Cloud
+    Cloud --> DB["Database: FabricaLab<br/>Dados 100% Sintéticos"]
+    DB --> CT["Change Tracking +<br/>Auditoria DDL Trigger"]
 ```
-- **Server:** `localhost,1433` | **User:** `sa` | **Password:** `Flexxo@2026Strong!`
 
-### Opção B — Nuvem Zero-Instalação
-- **Banco:** Azure SQL Database Free Tier
-- **IDE:** VS Code com extensões `ms-mssql.mssql` e `ms-dotnettools.csdevkit` (ou abrir este repositório direto no **GitHub Codespaces**).
+* **Isolamento total:** massa de dados 100% sintética, sem exposição de informações confidenciais ou produtivas.
+* **Preparado para o Módulo 2 (SQ 20762):** logins independentes para simulações ao vivo de concorrência, *Locks* e *Deadlocks* entre duas sessões simultâneas.
+* **Pronto para o Módulo 3 (VS 20483):** conexão direta via ADO.NET, Dapper e Entity Framework Core no Visual Studio 2022 consumindo as *Stored Procedures* construídas nos módulos anteriores.
 
-## 📂 Organização do Repositório
-- `/01-sq20761-querying` — Consultas, Joins, CTEs, Window Functions e DML
-- `/02-sq20762-developing` — Modelagem, Índices, Procs, Triggers, Locks/Deadlocks e JSON
-- `/03-vs20483-csharp` — C# Moderno, SOLID, LINQ, Async, Dapper, EF Core, Minimal API e xUnit
+---
+
+## 4. Guia Rápido de Consulta do Aluno
+
+* [Arquitetura do Laboratório Cloud](./docs/arquitetura-laboratorio.md)
+* [Cola de Bolso — Boas Práticas T-SQL em Produção](./docs/guia-rapido-tsql-producao.md)
+* [Script Raio-X Automático de Catálogo (DBA)](./01-sq20761-querying/aula-04-qualidade-planos-e-auditoria/03_raio_x_catalogo_dba.sql)
+
+---
+
+## 5. Estrutura do Repositório
+
+```text
+flexxo-tsql-csharp/
+├── docs/                                         # Arquitetura cloud e guia rápido T-SQL
+├── 01-sq20761-querying/                          # Módulo 1 (28h) — Aulas 01 a 05+
+│   ├── aula-01-fundamentos-e-diagnostico/
+│   ├── aula-02-nulos-joins-e-sandbox/
+│   ├── aula-03-integracao-transacional/
+│   ├── aula-04-qualidade-planos-e-auditoria/
+│   └── aula-05-cursores-views-e-except/
+├── 02-sq20762-developing/                        # Módulo 2 (20h) — Modelagem, Índices, Locks e JSON
+└── 03-vs20483-csharp/                            # Módulo 3 (40h) — C#/.NET, Dapper, EF Core, API e xUnit
+```
+
+---
+
+*Formação Técnica Corporativa — Flexxo*
