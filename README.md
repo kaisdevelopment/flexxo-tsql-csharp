@@ -26,7 +26,7 @@ Repositório oficial de acompanhamento, laboratórios práticos e material de co
 | **02** | 28/11/2026 | 4h | 8h | Presencial | Lógica trivalente (`NULL`, `ISNULL` vs `COALESCE`), `CASE`, `TRY_CONVERT`, `JOIN`s, `EXISTS` e **Kit Sandbox Anti-Lock** (`BEGIN TRAN ... ROLLBACK`). | [aula-02](./01-sq20761-querying/aula-02-nulos-joins-e-sandbox/) |
 | **03** | 05/12/2026 | 4h | 12h | Presencial | Provisionamento do laboratório em nuvem (`FabricaLab`), `Change Tracking` incremental, unificação de staging e padrão **Bloco 2 pós-`COMMIT`** com rastreabilidade em tabela de log *(aplicado com sucesso pelo aluno em ambiente produtivo na semana seguinte)*. | [aula-03](./01-sq20761-querying/aula-03-integracao-transacional/) |
 | **04** | 12/12/2026 | 2h | 14h | Remoto *(ajuste fim de ano)* | Refatoração `NOT IN` → `NOT EXISTS`, eliminação de gargalo `TOP 1` com reescrita *set-based*, idempotência, injeção de falha controlada (`THROW` + log), leitura de **Execution Plans** (`Table Scan`, `CONVERT_IMPLICIT`, `STATISTICS IO/TIME`, `READ UNCOMMITTED`), **Script Raio-X de Catálogo** e Views. | [aula-04](./01-sq20761-querying/aula-04-qualidade-planos-e-auditoria/) |
-| **05** | 16/12/2026 | 3h | **17h** | Remoto *(reposição)* | *(Planejada)* **Cursores vs Set-Based** (anatomia, benchmark cronometrado e refatoração real), **Indexed Views** (`WITH SCHEMABINDING` + `NOEXPAND`) e validação de paridade bidirecional com **`EXCEPT`**. | [aula-05](./01-sq20761-querying/aula-05-cursores-views-e-except/) |
+| **05** | 16/12/2026 | 3h | **17h** | Remoto *(reposição)* | *(Planejada)* **Cursores vs Set-Based** (anatomia, benchmark cronometrado e refatoração real), **Indexed Views** (`WITH SCHEMABINDING` + `NOEXPAND`) e validação de paridade bidirecional com **`EXCEPT`**. | *(liberado após a aula)* |
 | **—** | 21/12–02/01 | — | 17h | Recesso | Recesso de fim de ano da escola. | — |
 | **06+** | Jan/2027 | 4h/aula | 17h → 88h | Presencial *(sábados)* | Fechamento do Módulo 1 (11h restantes: `APPLY`, `PIVOT`, `Window Functions`, `MERGE`) → Módulo 2 (20h) → Módulo 3 C#/.NET (40h). | [mod-2](./02-sq20762-developing/) · [mod-3](./03-vs20483-csharp/) |
 
@@ -63,12 +63,11 @@ flowchart LR
 ```text
 flexxo-tsql-csharp/
 ├── docs/                                         # Arquitetura cloud e guia rápido T-SQL
-├── 01-sq20761-querying/                          # Módulo 1 (28h) — Aulas 01 a 05+
+├── 01-sq20761-querying/                          # Módulo 1 (28h) — Aulas 01 a 04 (liberadas após cada encontro)
 │   ├── aula-01-fundamentos-e-diagnostico/
 │   ├── aula-02-nulos-joins-e-sandbox/
 │   ├── aula-03-integracao-transacional/
-│   ├── aula-04-qualidade-planos-e-auditoria/
-│   └── aula-05-cursores-views-e-except/
+│   └── aula-04-qualidade-planos-e-auditoria/
 ├── 02-sq20762-developing/                        # Módulo 2 (20h) — Modelagem, Índices, Locks e JSON
 └── 03-vs20483-csharp/                            # Módulo 3 (40h) — C#/.NET, Dapper, EF Core, API e xUnit
 ```
