@@ -1,4 +1,4 @@
-# Guia rápido T-SQL — consulta do aluno
+# Guia rápido T-SQL: consulta do aluno
 
 Os exemplos usam somente o banco didático `FabricaLab` e suas tabelas sintéticas. Confirme sempre o contexto da conexão antes de executar qualquer alteração.
 
@@ -121,6 +121,13 @@ SET STATISTICS IO OFF;
 - **Logical Reads:** páginas lógicas lidas do cache, exibidas por `STATISTICS IO`; ajudam a comparar o volume de leitura, mas não substituem a análise do plano e do contexto.
 
 Não otimize apenas pela presença de um operador. Correlacione plano, cardinalidade, logical reads, tempo e requisitos do exercício.
+
+## CTE, `#temp`, existência, cursores e Indexed Views
+
+- **CTE vs `#temp`:** uma CTE não materializa por definição; sua expressão é expandida pelo otimizador, que pode escolher um spool no plano. Uma tabela temporária é materializada em `tempdb`, pode receber índices e constraints como `PRIMARY KEY` e pode ajudar a validar chaves antes de gravar em uma tabela sem DDL disponível.
+- **`INNER JOIN` vs `EXISTS`:** use `INNER JOIN` quando precisar trazer colunas da tabela relacionada. Um `JOIN` pode multiplicar linhas se houver várias correspondências; use `EXISTS` para validar que ao menos uma correspondência existe sem introduzir esse fan-out.
+- **Cursor vs conjunto:** prefira operações Set-Based. Quando o processamento linha a linha for inevitável, `CURSOR LOCAL FAST_FORWARD` limita o escopo e permite leitura adiante; confira `CURSOR_STATUS` antes de fechar ou desalocar no `CATCH`.
+- **Indexed Views:** SQL Server pode manter uma view indexada como estrutura persistida. Em SQL Server Express/Standard, solicite o índice da view com `WITH (NOEXPAND)` quando a consulta precisar usá-lo.
 
 ## Alerta sobre `READ UNCOMMITTED`
 
